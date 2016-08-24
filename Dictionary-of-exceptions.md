@@ -30,3 +30,12 @@ ValueError: Expecting property name enclosed in double quotes: line 15 column 13
 ```
 
 This happens when you forget to use quotation marks for a string, e.g. `{name: Central reservoir}`
+
+## Model structure errors
+
+### Not part of a valid route
+```
+ModelStructureError: Node is not part of a valid route: A to B
+```
+
+All routes in Pywr must begin with an Input and end with an Output (or one of their subclasses, e.g. Catchment). This error is raised when this is not the case (e.g. a dead-end with a Link node)
