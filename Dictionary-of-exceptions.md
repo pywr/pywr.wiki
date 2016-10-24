@@ -48,3 +48,10 @@ RuntimeError: solution is unbounded
 ```
 
 TODO
+
+### No feasible solution
+```
+RuntimeError: no feasible solution exists
+```
+
+Often this is causes by issues related to minimum flows. This can occur if a `Catchment` node has a negative flow in it's input timeseries. Alternatively it can happen when a node has a minimum flow which can not be met - e.g. a `Catchment` without an unbound `Output` at the end of the river, or a pipe which cannot draw enough water.
