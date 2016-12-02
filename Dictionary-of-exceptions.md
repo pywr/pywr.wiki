@@ -46,8 +46,7 @@ All routes in Pywr must begin with an Input and end with an Output (or one of th
 ```
 RuntimeError: solution is unbounded
 ```
-
-TODO
+This occurs when the solution involves an infinite flow between two nodes. This can happen if an input node with no max flow (the default) is connected to an output node with no max flow (the default). The fix is to limit either the input or output.
 
 ### No feasible solution
 ```
