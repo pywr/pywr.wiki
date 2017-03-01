@@ -40,6 +40,15 @@ ModelStructureError: Node is not part of a valid route: A to B
 
 All routes in Pywr must begin with an Input and end with an Output (or one of their subclasses, e.g. Catchment). This error is raised when this is not the case (e.g. a dead-end with a Link node)
 
+## Model load errors
+
+### Failed to identify frequency of dataset
+```
+IndexError: Failed to identify frequency of dataset "???"
+```
+
+This happens when the input data to a DataFrameParameter has non-sequential dates. e.g. missing dates, or duplicate dates.
+
 ## Model run errors
 
 ### Solution is unbounded
